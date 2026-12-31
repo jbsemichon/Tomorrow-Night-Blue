@@ -3,7 +3,7 @@
 	"author": "JBS",
 	"dark": true,
 	"parentTheme": "Islands Dark",
-	"editorScheme": "/theme/editor-scheme.icls",
+	"editorScheme": "/theme/editor-scheme.xml",
 	"colors": {
 		"windowIcon": "#FFFFFF",
 		"windowInactive": "#0E1926",
@@ -24,11 +24,18 @@
 		"notificationSelectedBackground": "#001C40",
 		"notificationSelectedBorder": "#BAD9FF",
 		"pillNormalBackground": "#007ACC",
-		"fieldInactiveText": "#636F7D",
 
 		"toolbarBackground": "#001733",
 		"toolbarIcon": "#667485",
 		"toolbarIconSelected": "#FFFFFF",
+
+		"fieldInactiveBackground": "#001733",
+		"fieldInactiveForeground": "#636F7D",
+
+		"autoCompleteFirstSuggestionBackground": "#617289",
+		"autoCompleteHoveredItemBackground": "#304764",
+		"autoCompleteMatchingTextForeground": "#C5D9FF",
+		"autoCompleteDescriptionForeground": "#AFB8C3",
 
 		"tableItemFocusedBackground": "#1C3C64",
 		"tableItemHoverBackground": "#0F315B",
@@ -62,6 +69,7 @@
 
 		"red": "#FF9DA4",
 		"faint_red": "#FFCCCF",
+		"dark_red": "#5C2B36",
 		"orange": "#FFC58F",
 		"faint_orange": "#FFD7B3",
 		"yellow": "#FFEEAD",
@@ -70,32 +78,56 @@
 		"blue": "#BBDAFF",
 		"purple": "#EBBBFF",
 		"white": "#FFFFFF",
-		"black": "#000000"
+		"black": "#000000",
+
+		"focusBorder": "#BBDAFF",
+		"borderColor": "#404F7D",
+		"inputBackground": "#001733",
+		"badgeBackground": "#BBDAFFCC",
+		"badgeForeground": "#001733",
+		"progressColor": "#BBDAFFCC",
+		"warningBackground": "#352A05",
+		"errorForeground": "#A92049"
 	},
 	"ui": {
 		"*": {
-		  "background": "red"
+		  "background": "toolBackground"
 		},
 
-		"ToolWindow.background": "toolBackground",
-		"ToolWindow.Stripe.background": "windowActive",
-		"ToolWindow.Header.inactiveBackground": "toolHeaderBackground",
-		"ToolWindow.HeaderTab.hoverBackground": "green",
-		"ToolWindow.Header.background": "green",
+		"ToolWindow": {
+			"background": "toolBackground",
+			"Stripe.background": "toolbarBackground",
+			"Header.inactiveBackground": "toolHeaderBackground",
+			"HeaderTab.hoverBackground": "toolFileHover",
+			"Header.background": "toolHeaderBackground",
+			"Button.selectedBackground": "editorButtonHoverBackground"
+		},
 
-		"ToolTip.background": "toolBackground",
-		"ToolTip.Actions.background": "toolBackground",
-		"Tooltip.separatorColor": "green",
-		"ToolTip.borderColor": "sideBarPopUpBorder",
-		"ToolTip.foreground": "white",
-		"ValidationTooltip.errorBackground": "red",
-		"ValidationTooltip.warningBackground": "orange",
+		"ToolTip": {
+			"background": "toolBackground",
+			"Actions.background": "toolBackground",
+			"borderColor": "sideBarPopUpBorder",
+			"foreground": "white"
+		},
+
+		"Tooltip.separatorColor": "tooltipSeperator",
+
+		"ValidationTooltip.errorBackground": "dark_red",
+		"ValidationTooltip.warningBackground": "warningBackground",
 
 		"Toolbar.Floating.background": "toolbarBackground",
 
 		"Editor.background": "editorBackground",
-		"EditorTabs.background": "toolBackground",
-		"EditorTabs.hoverBackground": "toolBackground",
+
+		"EditorTabs": {
+			"background": "toolbarBackground",
+			"hoverBackground": "toolBackground",
+			"underlinedTabBackground": "editorBackground",
+			"underlinedBorderColor": "borderColor",
+			"inactiveUnderlinedTabBackground": "editorBackground",
+			"inactiveUnderlinedTabBorderColor": "borderColor"
+		},
+
 		"Editor.ToolTip.background": "toolbarBackground",
 
 		"Popup.background": "toolBackground",
@@ -105,153 +137,246 @@
 
 		"Button.background": "editorBackground",
 		"Button.foreground": "foreground",
-		"ActionButton.hoverBackground": "toolSelectedFile",
+		"Button.default": {
+			"startBackground": "blueButtonBackgroundVSCode",
+			"endBackground": "blueButtonBackgroundVSCode",
+			"startBorderColor": "blueButtonBackgroundVSCode",
+			"endBorderColor": "blueButtonBackgroundVSCode"
+		},
 
-		"CheckBox.background": "toolBackground",
-		"CheckBox.disabledText": "fieldInactiveText",
+		"CheckBox.background": "editorBackground",
+		"CheckBox.disabledText": "fieldInactiveForeground",
 		"CheckBoxMenuItem.background": "toolBackground",
 
 		"RadioButton.background": "editorBackground",
-		"RadioButtonMenuItem.background": "green",
+		"RadioButtonMenuItem.background": "toolbarBackground",
+		"RadioButtonMenuItem.foreground": "foreground",
 
 		"Editor.SearchField.background": "toolBackground",
 
 		"SegmentedButton.selectedButtonColor": "blueButtonBackgroundIntelliJ",
-		"SegmentedButton.focusedSelectedButtonColor": "purple",
+		"SegmentedButton.focusedSelectedButtonColor": "blueButtonBackgroundIntelliJ",
 
 		"DefaultTabs.background": "toolBackground",
 
 		"Menu.background": "toolbarBackground",
 		"Menu.selectionBackground": "popupMenuSelectedItem",
 		"MenuItem.background": "toolbarBackground",
+		"MenuItem.selectionBackground": "popupMenuSelectedItem",
 
-		"MainToolbar.background": "toolbarBackground",
-		"MainToolbar.inactiveBackground": "windowActive",
+		"MainToolbar.background": "windowActive",
+		"MainToolbar.inactiveBackground": "windowInactive",
+		"MainToolbar.Icon.background": "windowActive",
+		"MainWindow.Tab.background": "windowActive",
 
-		"BigSpinner.background": "green",
+		"BigSpinner.background": "editorBackground",
 
 		"AlertDialog.background": "toolBackground",
 
-		"Label.background": "yellow",
+		"Label": {
+			"background": "toolBackground",
+			"errorForeground": "errorForeground",
+			"disabledForeground": "fieldInactiveForeground",
+			"infoForeground": "autoCompleteDescriptionForeground",
+			"foreground": "foreground"
+		},
 
 		"Island.borderColor": "windowActive",
 
 		"TableHeader.background": "toolSelectedFileNotFocused",
-		"Table.selectionBackground": "tableItemFocusedBackground",
-		"Table.selectionInactiveBackground": "tableItemFocusedBackground",
-		"Table.background": "toolBackground",
-		"Table.hoverBackground": "tableItemHoverBackground",
-		"Table.hoverInactiveBackground": "toolSelectedFileNotFocused",
+		"Table": {
+			"selectionBackground": "tableItemFocusedBackground",
+			"selectionInactiveBackground": "tableItemFocusedBackground",
+			"background": "toolBackground",
+			"hoverBackground": "tableItemHoverBackground",
+			"hoverInactiveBackground": "toolSelectedFileNotFocused"
+		},
 
 		"TitlePane.background": "toolHeaderBackground",
 		"TitlePane.inactiveBackground": "windowInactive",
 
-		"List.background": "editorBackground",
+		"List": {
+			"background": "editorBackground",
+			"selectionBackground": "toolSelectedFile",
+			"selectionInactiveBackground": "toolSelectedFileNotFocused",
+			"hoverBackground": "toolFileHover",
+			"hoverInactiveBackground": "toolFileHover"
+		},
 
-		"ScrollBar.background": "editorBackground",
-		"ScrollBar.thumbColor": "scrollElement",
-		"ScrollBar.hoverThumbColor": "scrollElement",
+		"ProgressBar": {
+			"progressColor": "progressColor",
+			"indeterminateStartColor": "progressColor",
+			"indeterminateEndColor": "progressColor"
+		},
+
+		"SearchMatch.startBackground": "focusBorder",
+		"SearchMatch.endBackground": "focusBorder",
+
+		"ScrollBar": {
+			"background": "editorBackground",
+			"thumbColor": "scrollElement",
+			"hoverThumbColor": "scrollElement"
+		},
 
 		"StatusBar.background": "windowActive",
 
-		"TextField.background": "toolBackground",
+		"TextField.background": "inputBackground",
 		"TextArea.background": "editorBackground",
 		"TextPane.background": "editorBackground",
 		"TextPane.foreground": "foreground",
 
-		"Tree.background": "editorBackground",
+		"Tree.background": "toolBackground",
+		"Tree.hoverBackground": "toolFileHover",
+		"Tree.hoverInactiveBackground": "toolFileHover",
 		"Tree.selectionBackground": "toolSelectedFile",
 		"Tree.selectionInactiveBackground": "toolSelectedFileNotFocused",
 		"Tree.Selection.arc": "10",
 
-		"Counter.background": "pillNormalBackground",
-		"Counter.foreground": "foreground",
-		"Tag.background": "green",
-		"NotificationsToolwindow.newNotification.background": "editorBackground",
-		"NotificationsToolwindow.newNotification.hoverBackground": "notificationHoverBackground",
-		"NotificationsToolwindow.Notification.hoverBackground": "notificationHoverBackground",
-		"Notification.ToolWindow.informativeBorderColor": "red",
-		"Notification.ToolWindow.informativeBackground": "green",
-		"Notification.MoreButton.innerBorderColor": "yellow",
+		"Counter.background": "badgeBackground",
+		"Counter.foreground": "badgeForeground",
+		"Tag.background": "toolSelectedFileNotFocused",
 
-		"Notification.arc": "10",
-		"Notification.background": "notificationBackground",
-		"Notification.Button.background": "blueButtonBackgroundVSCode",
+		"Notification": {
+			"ToolWindow.informativeBorderColor": "tooltipBorder",
+			"ToolWindow.informativeBackground": "notificationBackground",
+			"MoreButton.innerBorderColor": "tooltipBorder",
+			"arc": "10",
+			"background": "notificationBackground",
+			"Button.background": "blueButtonBackgroundVSCode",
+			"errorBackground": "notificationBackground",
+			"errorBorderColor": "red",
+			"errorForeground": "foreground"
+		},
 
-		"InformationHint.borderColor": "purple",
+		"Notification.ToolWindow.warningForeground": "foreground",
+		"Notification.ToolWindow.errorForeground": "foreground",
 
-		"PasswordField.background": "toolBackground",
+		"NotificationsToolwindow": {
+			"newNotification.background": "editorBackground",
+			"newNotification.hoverBackground": "notificationHoverBackground",
+			"Notification.hoverBackground": "notificationHoverBackground"
+		},
 
-		"Slider.background": "editorBackground",
-		"Slider.buttonColor": "popupMenuSelectedItem",
-		"Slider.buttonBorderColor": "popupMenuSelectedItem",
-		"Slider.trackColor": "white",
-		"Slider.tickColor": "white",
+		"InformationHint.borderColor": "sideBarPopUpBorder",
 
-		"Plugins.borderColor": "tooltipBorder",
-		"Plugins.background": "editorBackground",
-		"Plugins.SearchField.background": "toolBackground",
-		"Plugins.SectionHeader.background": "toolHeaderBackground",
+		"PasswordField.background": "inputBackground",
+
+		"Slider": {
+			"background": "editorBackground",
+			"buttonColor": "popupMenuSelectedItem",
+			"buttonBorderColor": "popupMenuSelectedItem",
+			"trackColor": "white",
+			"tickColor": "white"
+		},
+
+		"Plugins": {
+			"borderColor": "tooltipBorder",
+			"background": "editorBackground",
+			"SearchField.background": "inputBackground",
+			"SectionHeader.background": "toolHeaderBackground"
+		},
 
 		"SidePanel.background": "toolBackground",
 
+		"SpeedSearch.background": "toolBackground",
+
 		"ActionButton.hoverBackground": "editorButtonHoverBackground",
 
-		"Borders.color": "tooltipBorder",
-		"Borders.ContrastBorderColor": "purple",
+		"Borders": {
+			"color": "borderColor",
+			"ContrastBorderColor": "versionControlPopUpBorder"
+		},
 
-		"Component.borderColor": "tooltipBorder",
-		"Component.infoForeground": "white",
-		"Component.errorFocusColor": "faint_red",
-		"Component.inactiveErrorFocusColor": "red",
-		"Component.warningFocusColor": "faint_orange",
-		"Component.inactiveWarningFocusColor": "orange",
+		"Component": {
+			"focusColor": "focusBorder",
+			"focusedBorderColor": "focusBorder",
+			"borderColor": "tooltipBorder",
+			"infoForeground": "white",
+			"errorFocusColor": "dark_red",
+			"inactiveErrorFocusColor": "red",
+			"warningFocusColor": "faint_orange",
+			"inactiveWarningFocusColor": "orange"
+		},
 
 		"Group.separatorColor": "tooltipSeperator",
 
-		"ComboBox.background": "toolBackground",
-		"ComboBox.ArrowButton.background": "toolBackground",
-		"ComboBox.disabledBackground": "toolbarBackground",
-		"ComboBoxButton.background": "editorBackground",
-		"ComboBox.nonEditableBackground": "toolBackground",
-		"ComboBox.ArrowButton.nonEditableBackground": "toolBackground",
+		"ComboBox": {
+			"background": "inputBackground",
+			"ArrowButton.background": "inputBackground",
+			"disabledBackground": "toolbarBackground",
+			"nonEditableBackground": "inputBackground",
+			"ArrowButton.nonEditableBackground": "inputBackground"
+		},
 
-		"TrialWidget.Default.background": "blueButtonBackgroundVSCode",
-		"TrialWidget.Default.foreground": "foreground",
-		"TrialWidget.Default.borderColor": "tooltipBorder",
-		"TrialWidget.Default.hoverBackground": "blueButtonHoverBackgroundVSCode",
-		"TrialWidget.Default.hoverForeground": "foreground",
-		"TrialWidget.Default.hoverBorderColor": "tooltipBorder",
+		"ComboBoxButton.background": "editorBackground",
+
+		"TrialWidget.Default": {
+			"background": "blueButtonBackgroundVSCode",
+			"foreground": "foreground",
+			"borderColor": "tooltipBorder",
+			"hoverBackground": "blueButtonHoverBackgroundVSCode",
+			"hoverForeground": "foreground",
+			"hoverBorderColor": "tooltipBorder"
+		},
 
 		"PopupMenu.background": "toolbarBackground",
-		"PopupMenu.selectionForeground": "yellow",
-		"PopupMenu.selectionBackground": "purple",
+		"PopupMenu.selectionForeground": "foreground",
+		"PopupMenu.selectionBackground": "popupMenuSelectedItem",
 
-		"VersionControl.MarkerPopup.Toolbar.background": "versionControlPopUpHeaderBackground",
-		"VersionControl.MarkerPopup.borderColor": "versionControlPopUpBorder",
+		"VersionControl": {
+			"MarkerPopup.Toolbar.background": "versionControlPopUpHeaderBackground",
+			"MarkerPopup.borderColor": "versionControlPopUpBorder"
+		},
 
 		"NewClass.Panel.background": "toolbarBackground",
 		"NewClass.SearchField.background": "toolbarBackground",
 
+		"WelcomeScreen.background": "editorBackground",
+		"WelcomeScreen.Details.background": "toolBackground",
+
+		"Debugger": {
+			"EvaluateExpression.background": "toolHeaderBackground",
+			"Variables.evaluatingExpressionForeground": "purple"
+		},
+
 		"Code": {
 			"Inline": {
-				"backgroundColor": "white"
+				"backgroundColor": "white",
+				"backgroundOpacity": 10
 			},
 			"Block": {
-				"backgroundColor": "green"
+				"backgroundColor": "editorBackground"
 			}
 		},
 
 		"CompletionPopup": {
-			"background": "toolBackground",
-			"foreground": "white",
-			"matchForeground": "white"
+			"selectionBackground": "autoCompleteFirstSuggestionBackground",
+			"selectionInactiveBackground": "autoCompleteFirstSuggestionBackground",
+			"matchForeground": "focusBorder"
 		},
 
-		"InplaceRefactoringPopup.backgroundColor": "green",
+		"UIDesigner": {
+			"Canvas.background": "editorBackground"
+		},
+
+		"InplaceRefactoringPopup.backgroundColor": "toolBackground",
 
 		"Panel.background": "editorBackground",
-		"MainWindow.background": "windowActive"
+		"MainWindow.background": "windowActive",
+
+		"OnePixelDivider.background": "borderColor",
+
+		"Bookmark.MnemonicAssigned.background": "#A56906",
+		"Bookmark.MnemonicCurrent.background": "#3871E1",
+		"CompilationCharts.cpu.background": "#375239",
+		"CompilationCharts.memory.background": "#2E436E",
+		"Profiler.CpuChart.background": "#375239",
+		"Profiler.MemoryChart.background": "#2E436E",
+		"GotItTooltip.background": "#2E4D89",
+		"Tooltip.Learning.background": "#2E4D89",
+		"TrialWidget.Active.background": "#273828",
+		"TrialWidget.Alert.background": "#3D3223",
+		"TrialWidget.Expiring.background": "#402929"
 	},
 	"icons": {
 		"ColorPalette": {
